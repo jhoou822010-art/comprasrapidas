@@ -17,10 +17,15 @@ export const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'#';
 const PH='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="400" height="400" fill="#e8f1ff"/><text x="200" y="210" font-size="22" text-anchor="middle" fill="#1e6bff">Sem foto</text></svg>');
 export const DISCLAIMER='A Compras Rápidas Andrade é uma vitrine de ofertas: reunimos produtos de lojas parceiras, como Shopee e Mercado Livre. Os links são links de afiliado e podem gerar uma comissão para nós, sem custo adicional para você. A compra, o pagamento, a entrega, as trocas e as devoluções são realizados diretamente pela loja parceira.';
 export const INTRO='Encontramos ofertas e produtos interessantes em lojas parceiras para ajudar você a comprar melhor. A compra, o pagamento, a entrega, as trocas e as devoluções são realizados diretamente pela loja parceira.';
-const DEF={name:'Compras Rápidas Andrade',slogan:'Praticidade para comprar, economia para aproveitar.',c1:'#0b2a5b',c2:'#1e6bff',btn:'#1e6bff',per_page:12,
+const DEF={name:'Compras Rápidas Andrade',slogan:'Praticidade para comprar, economia para aproveitar.',c1:'#0b1b33',c2:'#1d4ed8',btn:'#1d4ed8',accent:'#f5b301',per_page:12,
  about:'A Compras Rápidas reúne produtos selecionados de lojas parceiras para você encontrar boas escolhas com facilidade.',
  privacy:'Edite este texto no painel (Aparência da loja). Explique quais dados coleta (ex.: cliques anônimos em links de compra), como usa e como o visitante pode falar com você.',contact_text:'Fale com a gente pelos canais abaixo.'};
 export let S=DEF;
+// utilidades de cor para transformar a paleta do painel em variações harmoniosas
+const _hex=h=>[0,2,4].map(i=>parseInt(String(h).replace('#','').slice(i,i+2),16));
+const _lum=h=>{const c=_hex(h).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const _mix=(a,b,t)=>'#'+_hex(a).map((v,i)=>Math.round(v*(1-t)+_hex(b)[i]*t).toString(16).padStart(2,'0')).join('');
+const _dark=(h,t)=>_mix(h,'#000000',t);
 // ---- GUIA (mascote, js/tour/). Aqui só ficam: a captura do "Instalar app" do Chrome e os botões do rodapé.
 // O guia em si só é carregado no Início, depois que a página termina de carregar.
 const GUIA_OFF='cr_guia_off',GUIA_VISTO='cr_guia_visto';
@@ -174,7 +179,11 @@ export async function boot(){
  // cores: painel › Aparência › "Usar minhas cores personalizadas". Desligado (padrão) = cores nativas da marca (azul-marinho
  // #0b2a5b + azul #1a5fd6, definidas no css/style.css); ligado = as cores escolhidas no painel. Temas sazonais trocam as cores no período do tema.
  {const ok=c=>/^#[0-9a-f]{6}$/i.test(String(c||'').trim()),use=th&&th.cfg.colors!==false?th:S.cores_proprias===true?S:{},r=document.documentElement.style;
-  if(ok(use.c1))r.setProperty('--c1',use.c1);if(ok(use.c2))r.setProperty('--c2',use.c2);if(ok(use.btn)){r.setProperty('--btn',use.btn);r.setProperty('--btn-h',use.btn)}}
+  if(ok(use.c1)){r.setProperty('--c1',use.c1);r.setProperty('--ink',use.c1)}
+  if(ok(use.c2)){r.setProperty('--c2',use.c2);r.setProperty('--primary',use.c2);r.setProperty('--primary-h',_dark(use.c2,.14));r.setProperty('--soft-blue',_mix(use.c2,'#ffffff',.92))}
+  if(ok(use.btn)){r.setProperty('--btn',use.btn);r.setProperty('--btn-h',_dark(use.btn,.14))}
+  if(ok(use.accent)){r.setProperty('--accent',use.accent);r.setProperty('--accent-h',_dark(use.accent,.12))}
+  if(ok(use.c1)&&ok(use.c2))r.setProperty('--ink-2',_mix(use.c1,use.c2,.28))}
  const t=document.querySelector('title[data-auto]');if(t&&S.seo_title)document.title=String(S.seo_title).replace(/\s+/g,' ').trim(); // só o Início usa o título do painel
  // O favicon oficial fica em /favicon.ico. O painel só define um ícone alternativo
  // quando a página não trouxe o ícone estático (ex.: páginas antigas ou externas).

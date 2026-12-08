@@ -87,6 +87,39 @@ body.adb{background:#eef1f6}body.adb #app{max-width:none;padding:0}
 .shpre{white-space:pre-wrap;word-break:break-word;font-size:.75rem;max-height:280px;overflow:auto;background:#f7f9fc;border:1px solid #e2e7ef;border-radius:8px;padding:8px;margin:6px 0 0}
 .adm .pf{grid-template-columns:1fr 1fr;gap:0 10px}.adm .pf label:first-child{grid-column:1/-1}@media(min-width:700px){.adm .pf{grid-template-columns:2fr 1fr 1fr}.adm .pf label:first-child{grid-column:auto}}
 @media(max-width:599px){.tb small{display:none}.adm h2{font-size:1.2rem}}
+/* ===== estúdio de cores ===== */
+.cph{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+.cph h3{margin:0 0 4px}.cph p{margin:0;max-width:680px}
+.cpsw{display:flex!important;align-items:center;gap:9px;margin:0!important;padding:10px 14px;border:1px solid #d4dbe6;border-radius:999px;background:#fff;font-weight:700;min-height:44px;cursor:pointer;white-space:nowrap}
+.cpsw input{width:22px!important;height:22px;margin:0}
+.cpres{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0 0 14px}
+.cpreset{display:flex;align-items:center;gap:9px;border:1px solid #d4dbe6;background:#fff;border-radius:12px;padding:9px 10px;cursor:pointer;text-align:left;font:inherit;min-height:52px;transition:border-color .15s,box-shadow .15s,transform .15s}
+.cpreset:hover{border-color:var(--c2);transform:translateY(-1px)}
+.cpreset.on{border-color:var(--c2,#1d4ed8);box-shadow:0 0 0 3px color-mix(in srgb,var(--c2,#1d4ed8) 16%,transparent)}
+.cpreset b{display:block;font-size:.82rem;line-height:1.2;color:#1b2a44}.cpreset small{display:block;font-size:.7rem;color:#6b7891;margin-top:2px}
+.cpsw2{display:flex;gap:3px;flex:0 0 auto}.cpsw2 i{display:block;width:16px;height:16px;border-radius:5px;background:var(--x);border:1px solid #00000018}
+.cpicks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:0 0 12px}
+.cpick{display:flex!important;align-items:center;justify-content:space-between;gap:10px;margin:0!important;padding:10px 12px;border:1px solid #d4dbe6;border-radius:12px;background:#fff}
+.cpick>span:first-child{min-width:0}.cpick b{display:block;font-size:.86rem;color:#1b2a44}.cpick small{display:block;font-size:.72rem;color:#6b7891;line-height:1.3;margin-top:2px}
+.cpv{display:flex;align-items:center;gap:6px;flex:0 0 auto}.cpv input[type=color]{width:42px;height:40px;padding:2px;border:1px solid #cdd8e8;border-radius:9px;background:#fff;cursor:pointer}.cphex{width:88px!important;padding:8px!important;font:600 .78rem/1.2 ui-monospace,SFMono-Regular,Menlo,monospace!important;text-transform:uppercase;text-align:center}
+.cpick.off{opacity:.55}.cpick.off input{pointer-events:none}
+.cpacts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 12px}.cpstatus{font-size:.8rem;font-weight:700;color:#6b7891}.cpstatus.ok{color:#11703a}.cpstatus.bad{color:#b42318}
+.cpp{background:#f6f7f9;border:1px solid #e4e7ec;border-radius:16px;padding:12px;display:grid;gap:10px;overflow:hidden}
+.cpptop{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e4e7ec;border-radius:12px;padding:9px 10px;font-size:.76rem;color:#475467;min-width:0}
+.cpplogo{width:26px;height:26px;border-radius:8px;background:var(--i);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.66rem;flex:0 0 auto}
+.cpptop b{color:var(--i);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.78rem}
+.cppnav{margin-left:auto;background:var(--i);color:#fff;border-radius:999px;padding:5px 10px;font-weight:700;font-size:.7rem;white-space:nowrap}
+.cpphero{background:linear-gradient(135deg,var(--i),var(--p));border-radius:14px;padding:16px;color:#fff;display:grid;gap:8px}
+.cpptag{justify-self:start;background:var(--a);color:var(--i);font-weight:800;font-size:.62rem;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 8px}
+.cpphero h4{margin:0;color:#fff;font-size:1.1rem;line-height:1.1;letter-spacing:-.03em}.cpphero h4 em{font-style:normal;color:var(--a)}
+.cpphero p{margin:0;color:#ffffffd9;font-size:.72rem;line-height:1.35}
+.cppbtns{display:flex;gap:6px;flex-wrap:wrap}.cppb1,.cppb2{border-radius:8px;padding:7px 10px;font-size:.7rem;font-weight:800}.cppb1{background:var(--a);color:var(--i)}.cppb2{border:1px solid #ffffff66;color:#fff}
+.cppcards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cppcard{background:#fff;border:1px solid #e4e7ec;border-radius:10px;padding:8px;display:grid;gap:5px;min-width:0}
+.cppimg{height:36px;border-radius:6px;background:var(--soft,#eef4ff);display:block}
+.cppcard b{font-size:.86rem;color:var(--i);line-height:1}.cppcard small{font-size:.66rem;color:#667085;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cppbuy{background:var(--b);color:#fff;border-radius:6px;padding:5px;text-align:center;font-size:.64rem;font-weight:800}
+@media(max-width:700px){.cph{display:grid}.cpsw{justify-self:start}.cpicks{grid-template-columns:1fr}.cppcards{grid-template-columns:1fr 1fr}.cpv{width:100%;justify-content:flex-end}.cpick{flex-wrap:wrap}}
 </style></head>
 <body><div id=app class=w></div>
 <script type=module>
@@ -404,16 +437,47 @@ const bCustom=z=>editor(z,'cr_banners',[['title','Título','text'],['subtitle','
 const home=el=>editor(el,'cr_homepage_sections',[['title','Título da seção','text'],['qty','Quantidade exibida','num'],['sort','Ordem','num'],['visible','Visível','bool']],{pk:'key',noNew:true,noDel:true,head:'<h2>Página inicial</h2><p class=note>Seções: ofertas, destaques, novidades e categorias. A oferta/destaque de cada produto é definida no cadastro do produto.</p>'});
 // ---------- Aparência / configurações
 async function look(el){const {data}=await sb.from('cr_site_settings').select('data').eq('id',1).single();const s=data?.data||{};
- const F=[['name','Nome da loja','text'],['slogan','Slogan','text'],['c1','Cor principal','color'],['c2','Cor secundária','color'],['btn','Cor dos botões','color'],['logo','Logotipo','img'],['favicon','Favicon','img'],['footer_text','Texto do rodapé','text'],['seo_title','Título do site (SEO)','text'],['seo_desc','Descrição do site (SEO)','text'],['per_page','Produtos por página (lista/busca)','num'],['about','Texto "Sobre a loja"','area'],['privacy','Política de privacidade','area']];
- el.innerHTML=`<h2>Aparência e configurações</h2><p class=note>Telefone, e-mail, redes sociais e o texto da página de contato agora ficam na aba <b>Contato</b>.</p><p class=note>As cores abaixo já são aplicadas aqui como prévia. Só vão para o site ao clicar em Salvar.</p><div class=box><label style="display:flex;gap:10px;align-items:center;font-weight:600"><input type=checkbox id=tgo ${s.tour?.on===false?'':'checked'} style="width:22px;height:22px">Guia (mascote) ligado</label><p class=note style="margin:4px 0 0">Ligado: na primeira visita o mascote mostra a loja; nas seguintes ele só acena e pergunta se pode ajudar. Desligado: o guia e os botões dele no rodapé somem para todos.</p></div><div class=box><label style="display:flex;gap:10px;align-items:center;font-weight:600"><input type=checkbox id=cp ${s.cores_proprias===true?'checked':''} style="width:22px;height:22px">Usar minhas cores personalizadas</label><p class=note id=cpn style="margin:4px 0 0"></p></div><div class=box><div class=row>${F.map(([k,l,t])=>t==='img'?`<label>${l}<img class=thumb data-p=${k} src="${esc(s[k]||'')}" onerror="this.style.visibility='hidden'" onload="this.style.visibility='visible'"><input type=file data-f=${k} accept="image/*"></label>`:t==='area'?`<label>${l}<textarea data-k=${k}>${esc(s[k]||'')}</textarea></label>`:`<label>${l}<input data-k=${k} type=${t==='color'?'color':t==='num'?'number':'text'} value="${esc(s[k]??(k==='c1'?'#0b2a5b':k==='c2'||k==='btn'?'#1e6bff':k==='per_page'?12:''))}"></label>`).join('')}</div></div><button class=btn id=sv>Salvar e publicar</button>`;
- const v={...s};
- // chave de cores: desligada = cores nativas da marca (azul-marinho #0b2a5b e azul #1a5fd6); ligada = as três cores abaixo
- const NAT={c1:'#0b2a5b',c2:'#1a5fd6',btn:'#1a5fd6'};
- const ap=()=>{const on=$('#cp').checked,r=document.documentElement.style;['c1','c2','btn'].forEach(k=>{const i=$(`[data-k=${k}]`);i.disabled=!on;i.closest('label').style.opacity=on?1:.5;r.setProperty('--'+k,on?i.value:NAT[k])});
-  $('#cpn').textContent=on?'Ligado: o site usa as cores escolhidas abaixo.':'Desligado: o site usa as cores nativas da marca (azul-marinho e azul). Suas cores ficam guardadas para quando ligar de novo.'};
- el.querySelectorAll('input[type=color]').forEach(i=>i.oninput=ap);$('#cp').onchange=ap;ap();
+ const F=[['name','Nome da loja','text'],['slogan','Slogan','text'],['logo','Logotipo','img'],['favicon','Favicon','img'],['footer_text','Texto do rodapé','text'],['seo_title','Título do site (SEO)','text'],['seo_desc','Descrição do site (SEO)','text'],['per_page','Produtos por página (lista/busca)','num'],['about','Texto "Sobre a loja"','area'],['privacy','Política de privacidade','area']];
+ const PRESETS=[
+  {n:'Azul confiança',d:'Padrão atual',c1:'#0b1b33',c2:'#1d4ed8',btn:'#1d4ed8',accent:'#f5b301'},
+  {n:'Verde economia',d:'Fresco e direto',c1:'#0d2b24',c2:'#0f766e',btn:'#0f766e',accent:'#f59e0b'},
+  {n:'Vinho premium',d:'Sofisticado',c1:'#2a0d1b',c2:'#9f1239',btn:'#9f1239',accent:'#d4a373'},
+  {n:'Grafite minimal',d:'Neutro e moderno',c1:'#111827',c2:'#475569',btn:'#475569',accent:'#eab308'},
+  {n:'Roxo criativo',d:'Ousado e jovem',c1:'#1e1b4b',c2:'#6d28d9',btn:'#6d28d9',accent:'#f59e0b'},
+  {n:'Terracota caloroso',d:'Acolhedor',c1:'#2d1a12',c2:'#b45309',btn:'#b45309',accent:'#f5b301'}
+ ];
+ const NAT={c1:'#0b1b33',c2:'#1d4ed8',btn:'#1d4ed8',accent:'#f5b301'};
+ const HEX=/^#[0-9a-f]{6}$/i;
+ const rgb=h=>[0,2,4].map(i=>parseInt(String(h).replace('#','').slice(i,i+2),16));
+ const lum=h=>{const c=rgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+ const cr=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+ const mix=(a,b,t)=>'#'+rgb(a).map((v,i)=>Math.round(v*(1-t)+rgb(b)[i]*t).toString(16).padStart(2,'0')).join('');
+ const fix=(h,bg='#ffffff')=>{let x=h,to=lum(bg)<.45?'#ffffff':'#000000';for(let i=0;i<40&&cr(x,bg)<4.5;i++)x=mix(x,to,.07);return x};
+ const state={c1:HEX.test(s.c1||'')?s.c1:NAT.c1,c2:HEX.test(s.c2||'')?s.c2:NAT.c2,btn:HEX.test(s.btn||'')?s.btn:NAT.btn,accent:HEX.test(s.accent||'')?s.accent:NAT.accent};
+ const pick=(k,t,d)=>`<label class=cpick><span><b>${t}</b><small>${d}</small></span><span class=cpv><input type=color data-k=${k} value="${esc(state[k])}" aria-label="${t}"><input class=cphex data-hx=${k} value="${esc(state[k].toUpperCase())}" maxlength=7 spellcheck=false aria-label="Código ${t}"></span></label>`;
+ el.innerHTML=`<h2>Aparência e configurações</h2><p class=note>Telefone, e-mail, redes sociais e o texto da página de contato ficam na aba <b>Contato</b>.</p><div class=box><label style="display:flex;gap:10px;align-items:center;font-weight:600"><input type=checkbox id=tgo ${s.tour?.on===false?'':'checked'} style="width:22px;height:22px">Guia (mascote) ligado</label><p class=note style="margin:4px 0 0">Ligado: na primeira visita o mascote mostra a loja; nas seguintes ele só acena e pergunta se pode ajudar. Desligado: o guia e os botões dele no rodapé somem para todos.</p></div>
+ <div class=box id=cbox><div class=cph><div><h3>Cores da loja</h3><p class=note>Escolha uma paleta pronta ou ajuste cor por cor. A prévia abaixo muda na hora; o site só muda depois de <b>Salvar e publicar</b>.</p></div><label class=cpsw><input type=checkbox id=cp ${s.cores_proprias===true?'checked':''}> Usar minhas cores</label></div>
+ <div class=cpres id=cpres>${PRESETS.map((p,i)=>`<button type=button class=cpreset data-p=${i}><span class=cpsw2><i style="--x:${p.c1}"></i><i style="--x:${p.c2}"></i><i style="--x:${p.accent}"></i></span><span><b>${p.n}</b><small>${p.d}</small></span></button>`).join('')}</div>
+ <div class=cpicks>${pick('c1','Marca','Cabeçalho, rodapé, títulos e menu ativo')}${pick('c2','Ação','Links, busca e botões principais')}${pick('btn','Botões de compra','Botões "Ver na loja"')}${pick('accent','Destaque','Etiquetas, ofertas e detalhes')}</div>
+ <div class=cpacts><button class="btn alt sm" type=button id=cprst>Restaurar cores originais</button><button class="btn alt sm" type=button id=cpauto>Ajustar contraste</button><span id=cpstatus class=cpstatus></span></div>
+ <div class=cpp id=cpp aria-label="Prévia das cores"><div class=cpptop><span class=cpplogo>CR</span><b>Compras Rápidas</b><span class=cppnav>Início</span></div><div class=cpphero><span class=cpptag>Oferta do dia</span><h4>Preço baixo de verdade,<br><em>sem garimpar.</em></h4><p>Ofertas selecionadas para você comprar melhor.</p><div class=cppbtns><span class=cppb1>Ver ofertas</span><span class=cppb2>Explorar</span></div></div><div class=cppcards><div class=cppcard><span class=cppimg></span><small>Casa e organização</small><b>R$ 89,90</b><span class=cppbuy>Ver na loja</span></div><div class=cppcard><span class=cppimg></span><small>Beleza</small><b>R$ 49,90</b><span class=cppbuy>Ver na loja</span></div></div></div></div>
+ <div class=box><h3>Outros ajustes</h3><div class=row>${F.map(([k,l,t])=>t==='img'?`<label>${l}<img class=thumb data-p=${k} src="${esc(s[k]||'')}" onerror="this.style.visibility='hidden'" onload="this.style.visibility='visible'"><input type=file data-f=${k} accept="image/*"></label>`:t==='area'?`<label>${l}<textarea data-k=${k}>${esc(s[k]||'')}</textarea></label>`:`<label>${l}<input data-k=${k} type=${t==='num'?'number':'text'} value="${esc(s[k]??(k==='per_page'?12:''))}"></label>`).join('')}</div></div><button class=btn id=sv>Salvar e publicar</button>`;
+ const v={...s};let issues=[];
+ const $c=k=>el.querySelector(`[data-k=${k}]`),$h=k=>el.querySelector(`[data-hx=${k}]`);
+ const render=()=>{const on=$('#cp').checked,cur=on?state:NAT,p=$('#cpp');['c1','c2','btn','accent'].forEach(k=>{p.style.setProperty('--'+(k==='c1'?'i':k==='c2'?'p':k==='btn'?'b':'a'),cur[k]);const c=$c(k),h=$h(k);if(c)c.value=state[k];if(h)h.value=state[k].toUpperCase()});
+  el.querySelectorAll('.cpick').forEach(x=>x.classList.toggle('off',!on));el.querySelectorAll('.cpreset').forEach((b,i)=>b.classList.toggle('on',on&&['c1','c2','btn','accent'].every(k=>state[k].toLowerCase()===PRESETS[i][k].toLowerCase())));
+  issues=[];if(cr(cur.c1,'#ffffff')<4.5)issues.push('texto branco sobre a cor da marca');if(cr(cur.c2,'#ffffff')<4.5)issues.push('texto branco sobre a cor de ação');if(cr(cur.btn,'#ffffff')<4.5)issues.push('texto branco sobre o botão de compra');if(cr(cur.accent,cur.c1)<4.5)issues.push('destaque sobre a cor da marca');
+  const st=$('#cpstatus');if(!on){st.className='cpstatus';st.textContent='Prévia das cores nativas. Ligue "Usar minhas cores" para editar.'}else if(issues.length){st.className='cpstatus bad';st.textContent='Atenção: baixo contraste em '+issues.join(', ')+'.'}else{st.className='cpstatus ok';st.textContent='Contraste AA aprovado nas quatro combinações.'}};
+ const sync=(k,val)=>{if(!HEX.test(val))return;state[k]=val.toLowerCase();render()};
+ el.querySelectorAll('.cpreset').forEach(b=>b.onclick=()=>{const p=PRESETS[+b.dataset.p];Object.assign(state,{c1:p.c1,c2:p.c2,btn:p.btn,accent:p.accent});$('#cp').checked=true;render()});
+ el.querySelectorAll('input[type=color]').forEach(i=>i.oninput=()=>sync(i.dataset.k,i.value));
+ el.querySelectorAll('.cphex').forEach(i=>{i.oninput=()=>sync(i.dataset.hx,i.value);i.onblur=()=>{if(!HEX.test(i.value)){i.value=state[i.dataset.hx].toUpperCase();render()}}});
+ $('#cp').onchange=render;
+ $('#cprst').onclick=()=>{Object.assign(state,NAT);$('#cp').checked=false;render()};
+ $('#cpauto').onclick=()=>{state.c1=fix(state.c1,'#ffffff');state.c2=fix(state.c2,'#ffffff');state.btn=fix(state.btn,'#ffffff');state.accent=fix(state.accent,state.c1);$('#cp').checked=true;render()};
  el.querySelectorAll('[data-f]').forEach(i=>i.onchange=()=>run(async()=>{const u=await up(i.files[0]);v[i.dataset.f]=u;el.querySelector(`[data-p=${i.dataset.f}]`).src=u}));
- $('#sv').onclick=()=>run(async()=>{el.querySelectorAll('[data-k]').forEach(i=>v[i.dataset.k]=i.type==='number'?num(i.value)||12:i.value);v.cores_proprias=$('#cp').checked;v.tour={...(s.tour||{}),on:$('#tgo').checked};const {error}=await sb.from('cr_site_settings').upsert({id:1,data:v});if(error)throw error;alert('Publicado! O site já usa as novas configurações.')})}
+ $('#sv').onclick=()=>run(async()=>{if($('#cp').checked&&issues.length&&!confirm('Algumas combinações têm contraste baixo: '+issues.join(', ')+'. Salvar mesmo assim?'))return;el.querySelectorAll('[data-k]').forEach(i=>v[i.dataset.k]=i.type==='number'?num(i.value)||12:i.value);Object.assign(v,state);v.cores_proprias=$('#cp').checked;v.tour={...(s.tour||{}),on:$('#tgo').checked};const {error}=await sb.from('cr_site_settings').upsert({id:1,data:v});if(error)throw error;alert('Publicado! O site já usa as novas cores e configurações.')});
+ render()}
 // ---------- Gerenciar página de contato (salva em cr_site_settings.data.contact)
 async function contato(el){
  const s0=(await sb.from('cr_site_settings').select('data').eq('id',1).maybeSingle()).data?.data||{};
