@@ -44,12 +44,15 @@ function carregarCss() {
 // ---------- ponto de entrada (index.html chama depois do carregamento)
 export async function iniciar() {
   try {
-    if (!ligadoNoSite() || desligado()) return;
-    const perfil = await Promise.resolve(CONFIG.perfil.carregar()).catch(() => null);
-    if (perfil?.desligado) { ls.set(K_OFF, '1'); return; }
-    if (perfil?.visto) ls.set(K_VISTO, '1');
     const g = new URLSearchParams(location.search).get('guia');
-    if (innerWidth < 768 && document.querySelector('.hero') && !g) return;   // no celular, a vitrine abre limpa; a ajuda continua no rodapé e em ?guia=1
+    const forcar = g === '1'; // ?guia=1 religa a Karol mesmo que ela tenha sido desligada neste aparelho
+    if (!ligadoNoSite()) return;
+    if (forcar) desligar(false); else if (desligado()) return;
+    const perfil = await Promise.resolve(CONFIG.perfil.carregar()).catch(() => null);
+    if (perfil?.desligado) { ls.set(K_OFF, '1'); if (!forcar) return; }
+    if (forcar) desligar(false);
+    if (perfil?.visto) ls.set(K_VISTO, '1');
+    if (g === '0') return;   // ?guia=0 abre a vitrine sem o mascote, para quem preferir a tela limpa
     if (g === '1') return abrir();
     if (g === 'ajuda') return ajudar();
     // a página sempre abre clara: na primeira visita ela só cumprimenta e pergunta (o tour completo abre se o cliente pedir)
@@ -440,6 +443,7 @@ async function montar() {
   // ---------- VISITA RÁPIDA (visitas seguintes): entra pelo canto, acena e pergunta; some sozinha
   const visita = async () => {
     escurecer(false);
+    const celular = innerWidth < 768;
     pos(innerWidth + 20);
     await andar(innerWidth - W() - 10);
     if (!vivo) return;
@@ -453,11 +457,11 @@ async function montar() {
     // só um balãozinho ao lado dela (não cobre botões nem fotos da página); tocar nele ou nela abre a ajuda completa
     const mini = true;
     let ok = true;
-    if (innerWidth < 768) mostrarBalao(null);   // celular: só ela acenando (sem balão por cima das fotos); tocar nela abre a ajuda
+    if (celular) mostrarBalao(null);   // celular: só ela acenando (sem balão por cima das fotos); tocar nela abre a ajuda
     else if (mini) mostrarBalao(`<button type=button class=crg-chip data-a=ajuda>${T.chip}</button><div class=crg-tempo aria-hidden=true><i style="animation-duration:${CONFIG.espera}s"></i></div>`, { esc: nao, nao, ajuda: querAjuda });
     else ok = await falar(`${fechaX('nao', T.agoraNao)}${cabeca()}<p>${ls.get(K_VISTO) === '1' ? T.pergunta : T.primeiraVez}</p><div class=crg-bts>${bt('nao', T.agoraNao, 1)}${bt('ajuda', T.querAjuda)}</div><div class=crg-tempo aria-hidden=true><i style="animation-duration:${CONFIG.espera}s"></i></div>`,
       { esc: nao, nao, ajuda: querAjuda });
-    if (ok && m.pararVisita === parar) fim = setTimeout(nao, CONFIG.espera * 1000);
+    if (ok && m.pararVisita === parar && !celular) fim = setTimeout(nao, CONFIG.espera * 1000); // no celular ela fica à mão até o cliente tocar
   };
 
   const m = { raiz, saida: saidaLoja, tour: async () => { m.pararVisita?.(); bon.onclick = null; await tour(); }, visita, ajuda, destruir, sumir, modo: null, pararVisita: null };
