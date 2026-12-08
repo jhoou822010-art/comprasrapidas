@@ -49,6 +49,7 @@ export async function iniciar() {
     if (perfil?.desligado) { ls.set(K_OFF, '1'); return; }
     if (perfil?.visto) ls.set(K_VISTO, '1');
     const g = new URLSearchParams(location.search).get('guia');
+    if (innerWidth < 768 && document.querySelector('.hero') && !g) return;   // no celular, a vitrine abre limpa; a ajuda continua no rodapé e em ?guia=1
     if (g === '1') return abrir();
     if (g === 'ajuda') return ajudar();
     // a página sempre abre clara: na primeira visita ela só cumprimenta e pergunta (o tour completo abre se o cliente pedir)
@@ -248,8 +249,10 @@ async function montar() {
     if (!vivo) return;
     pararDemo(); escurecer(false); m.pararVisita?.();
     const curto = bal.classList.contains('mini');   // no celular, a despedida da visita rápida também é curtinha
-    pose('acenando'); mostrarBalao(curto ? `<span class=crg-chip>Tchau! 👋</span>` : `${cabeca()}<p style="margin-right:0">${texto}</p>`, { esc: () => sumir() });
-    await dormir(calmo() ? 1800 : 2400);
+    const semBalao = innerWidth < 768 && atual?.modo !== 'tour';   // no celular a vitrine fica limpa: ela só acena e sai
+    pose('acenando');
+    if (!semBalao) mostrarBalao(curto ? `<span class=crg-chip>Tchau! 👋</span>` : `${cabeca()}<p style="margin-right:0">${texto}</p>`, { esc: () => sumir() });
+    await dormir(semBalao ? 700 : calmo() ? 1800 : 2400);
     if (!vivo) return;
     await andar(innerWidth + 40);
     destruir(); if (atual?.raiz === raiz) atual = null;
