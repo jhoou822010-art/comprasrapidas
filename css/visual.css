@@ -570,11 +570,80 @@ footer a:hover{color:#fff;text-decoration:underline;text-underline-offset:2px}
   .cats.main .cat img{object-fit:cover!important}
 }
 
-/* ---------- limpeza visual ----------
-   O tema sazonal continua no painel, mas não polui a vitrine:
-   sem flocos, gorros, faixa de tema ou botão de som. */
-.tbar,#fx,.tdc,.tdl,#snd,.tbd,.car>.tie{display:none!important}
 
 /* pequenos ajustes de legibilidade */
 .pp b,.pr b,.achado .apr b,.lpt{font-variant-numeric:tabular-nums}
 .sh h2,.hero h1,.pi h1,.doc h1{text-wrap:balance}
+
+
+/* ---------- temas sazonais ----------
+   Os enfeites ficam desligados quando não há tema ativo.
+   Com um tema ligado, cada data ganha faixa, cores, enfeites e efeito próprio. */
+.tbar,#fx,.tdc,.tdl,#snd,.tbd,.car>.tie{display:none!important}
+html[data-tema-sazonal] .tbar,html[data-tema-sazonal] .tdc,html[data-tema-sazonal] .tdl,
+html[data-tema-sazonal] .tbd,html[data-tema-sazonal] .car>.tie,html[data-tema-sazonal] #fx,html[data-tema-sazonal] #snd{display:block!important}
+html[data-tema-sazonal] .tbar{background:linear-gradient(100deg,var(--tb1,var(--ink,#0b1b33)),var(--tb2,var(--primary,#1d4ed8)) 55%,var(--tb3,var(--ink,#0b1b33)));border-bottom:3px solid var(--tgold,#f5b301);box-shadow:0 4px 16px #0b1b3322;overflow:hidden}
+html[data-tema-sazonal] .tbar:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:repeating-linear-gradient(90deg,var(--tgold,#f5b301) 0 12px,#fff 12px 16px,transparent 16px 28px);opacity:.85;pointer-events:none}
+html[data-tema-sazonal] .tbar a{color:#fff;text-decoration-color:var(--tgold,#f5b301)}
+html[data-tema-sazonal] .sh h2{position:relative}
+html[data-tema-sazonal] .sh h2:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--tgold,#f5b301);margin-right:8px;vertical-align:2px;box-shadow:0 0 0 3px color-mix(in srgb,var(--tgold,#f5b301) 20%,transparent)}
+html[data-tema-sazonal] .tdl{filter:drop-shadow(0 2px 3px #0005)}
+html[data-tema-sazonal] .tdc{opacity:.95}
+html[data-tema-sazonal] #snd{background:linear-gradient(135deg,var(--tb2,#b91c1c),var(--tb1,#7f1d1d));border:2px solid var(--tgold,#f5b301);color:#fff;box-shadow:0 4px 16px #0005;font-weight:700}
+html[data-tema-sazonal] #snd:hover{filter:brightness(1.08)}
+html[data-tema-sazonal] .hero{box-shadow:0 30px 80px color-mix(in srgb,var(--ink) 22%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--tgold,#f5b301) 28%,transparent)}
+
+/* Natal: verde-pinheiro, vermelho e dourado */
+html[data-tema-sazonal="natal"]{--tb1:#7f1d1d;--tb2:#b91c1c;--tb3:#0b3b2e;--tgold:#f5b301;--tsoft:#fff8e7}
+html[data-tema-sazonal="natal"] .tbar{background:linear-gradient(100deg,#7f1d1d 0%,#b91c1c 46%,#0b3b2e 100%);color:#fff8e7;letter-spacing:.015em}
+html[data-tema-sazonal="natal"] .tbd{height:30px;background-size:auto 30px;margin-top:-1px}
+html[data-tema-sazonal="natal"] .tdl{width:34px;top:-15px;left:-9px;transform:rotate(-14deg)}
+html[data-tema-sazonal="natal"] .tdc{width:30px;top:-8px;right:6px;transform:rotate(10deg)}
+html[data-tema-sazonal="natal"] #fx i{filter:drop-shadow(0 1px 2px #0b3b2e33)}
+html[data-tema-sazonal="natal"] #snd{background:linear-gradient(135deg,#b91c1c,#7f1d1d);border-color:#f5b301}
+html[data-tema-sazonal="natal"] .card:hover{border-color:#f5b301}
+
+/* Carnaval: roxo, pink e dourado */
+html[data-tema-sazonal="carnaval"]{--tb1:#4c1d95;--tb2:#be123c;--tb3:#b45309;--tgold:#facc15;--tsoft:#fdf4ff}
+html[data-tema-sazonal="carnaval"] .tbar{background:linear-gradient(100deg,#4c1d95,#be123c 52%,#b45309);color:#fff}
+html[data-tema-sazonal="carnaval"] #fx i{opacity:.8}
+
+/* Páscoa: chocolate, lilás e rosa */
+html[data-tema-sazonal="pascoa"]{--tb1:#5c3a21;--tb2:#7e22ce;--tb3:#be123c;--tgold:#facc15;--tsoft:#fdf6ff}
+html[data-tema-sazonal="pascoa"] .tbar{background:linear-gradient(100deg,#5c3a21,#7e22ce 58%,#be123c);color:#fff}
+
+/* Dia das Mães: vinho, rosa e dourado */
+html[data-tema-sazonal="maes"]{--tb1:#831843;--tb2:#be123c;--tb3:#9d174d;--tgold:#f5b301;--tsoft:#fff1f5}
+html[data-tema-sazonal="maes"] .tbar{background:linear-gradient(100deg,#831843,#be123c 56%,#9d174d);color:#fff}
+
+/* Dia dos Namorados: vermelho profundo e rosa */
+html[data-tema-sazonal="namorados"]{--tb1:#7f1d1d;--tb2:#be123c;--tb3:#9d174d;--tgold:#f5b301;--tsoft:#fff1f2}
+html[data-tema-sazonal="namorados"] .tbar{background:linear-gradient(100deg,#7f1d1d,#be123c 55%,#9d174d);color:#fff}
+
+/* Festa Junina: madeira, laranja e verde */
+html[data-tema-sazonal="junina"]{--tb1:#7c2d12;--tb2:#a64b0a;--tb3:#166534;--tgold:#facc15;--tsoft:#fff7ed}
+html[data-tema-sazonal="junina"] .tbar{background:linear-gradient(100deg,#7c2d12,#a64b0a 58%,#166534);color:#fff}
+
+/* Dia dos Pais: azul-marinho, azul e verde */
+html[data-tema-sazonal="pais"]{--tb1:#0f3d63;--tb2:#1e6fb8;--tb3:#0f766e;--tgold:#f5b301;--tsoft:#eff6ff}
+html[data-tema-sazonal="pais"] .tbar{background:linear-gradient(100deg,#0f3d63,#1e6fb8 58%,#0f766e);color:#fff}
+
+/* Dia das Crianças: roxo, laranja e pink */
+html[data-tema-sazonal="criancas"]{--tb1:#5b21b6;--tb2:#b45309;--tb3:#be123c;--tgold:#facc15;--tsoft:#faf5ff}
+html[data-tema-sazonal="criancas"] .tbar{background:linear-gradient(100deg,#5b21b6,#b45309 55%,#be123c);color:#fff}
+
+/* Black Friday: preto, dourado e vermelho */
+html[data-tema-sazonal="black"]{--tb1:#111111;--tb2:#8a6d00;--tb3:#b91c1c;--tgold:#f5b301;--tsoft:#fffbeb}
+html[data-tema-sazonal="black"] .tbar{background:linear-gradient(100deg,#111,#8a6d00 58%,#b91c1c);color:#fff}
+
+/* Volta às Aulas: azul, mostarda e verde */
+html[data-tema-sazonal="aulas"]{--tb1:#1e3a8a;--tb2:#b45309;--tb3:#15803d;--tgold:#f5b301;--tsoft:#eff6ff}
+html[data-tema-sazonal="aulas"] .tbar{background:linear-gradient(100deg,#1e3a8a,#b45309 58%,#15803d);color:#fff}
+
+@media(max-width:599px){
+  html[data-tema-sazonal] .tbar{font-size:.8rem;padding:9px 12px}
+  html[data-tema-sazonal] .tdl{width:28px;top:-12px;left:-7px}
+  html[data-tema-sazonal] .tdc{width:24px;top:-6px;right:5px}
+}
+html[data-tema-sazonal] .logo .tdl{width:32px;height:auto;background:none;box-shadow:none;border-radius:0;object-fit:contain;left:-7px;top:-11px}
+html[data-tema-sazonal] .logo .tdl[style*="font-size"]{width:auto;background:none;box-shadow:none}

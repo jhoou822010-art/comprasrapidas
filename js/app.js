@@ -44,16 +44,16 @@ function guiaBtns(){try{const c=$('#guiac'),t=$('#guiat');if(!c||!t)return;
   alert(off?'Guia desativado. Para chamar de volta, toque em “Ativar guia” aqui no rodapé.':'Guia ativado! Toque em “Chamar o guia” quando quiser.')};
  if(!guiaBtns.ouvindo){guiaBtns.ouvindo=1;addEventListener('cr-guia-estado',()=>guiaBtns())}}catch(e){console.warn('guia',e)}}
 export const THEMES={
- natal:{n:'Natal',e:'🎄',c1:'#8b1a1a',c2:'#1f8a4c',btn:'#1f8a4c',t:'Especial de Natal: ofertas para presentear!',fx:['❄️'],deco:'hats'},
- carnaval:{n:'Carnaval',e:'🎭',c1:'#5b2a86',c2:'#e08a00',btn:'#d6246e',t:'Folia de ofertas de Carnaval!',fx:['🎊','✨']},
- pascoa:{n:'Páscoa',e:'🐰',c1:'#5c3a21',c2:'#8e5bd1',btn:'#d6336c',t:'Ofertas de Páscoa para adoçar o seu dia!',fx:['🐰'],deco:'eggs'},
- maes:{n:'Dia das Mães',e:'💐',c1:'#a02a64',c2:'#d6336c',btn:'#c2255c',t:'Dia das Mães: presentes que emocionam!',fx:['💗','🌸']},
- namorados:{n:'Dia dos Namorados',e:'❤️',c1:'#8e1b4a',c2:'#d6336c',btn:'#c2255c',t:'Dia dos Namorados: ofertas para quem você ama!',fx:['❤️','💕']},
- junina:{n:'Festa Junina',e:'🌽',c1:'#a64b0a',c2:'#c77700',btn:'#15803d',t:'Arraiá de ofertas de Festa Junina!',fx:['🌽','🎈'],deco:'bunting'},
- pais:{n:'Dia dos Pais',e:'👔',c1:'#0f3d63',c2:'#1e6fb8',btn:'#00796b',t:'Dia dos Pais: escolhas que ele vai gostar!',fx:[],deco:'ties'},
- criancas:{n:'Dia das Crianças',e:'🧸',c1:'#6a28b5',c2:'#e08a00',btn:'#d6246e',t:'Dia das Crianças: ofertas que fazem a alegria!',fx:['🎈','⭐']},
- black:{n:'Black Friday',e:'⚡',c1:'#111111',c2:'#b8860b',btn:'#d90429',t:'Black Friday: as melhores ofertas do ano!',fx:[]},
- aulas:{n:'Volta às Aulas',e:'✏️',c1:'#1e3a8a',c2:'#d97706',btn:'#15803d',t:'Volta às aulas: tudo o que você precisa!',fx:[]}};
+ aulas:{n:'Volta às Aulas',e:'✏️',c1:'#1e3a8a',c2:'#b45309',btn:'#15803d',accent:'#f5b301',t:'Volta às aulas: tudo o que você precisa.',fx:[],deco:'pencils'},
+ carnaval:{n:'Carnaval',e:'🎭',c1:'#4c1d95',c2:'#b45309',btn:'#be123c',accent:'#facc15',t:'Folia de ofertas: cor, brilho e preço bom.',fx:['🎊','✨','🎉'],deco:'confetti'},
+ pascoa:{n:'Páscoa',e:'🐰',c1:'#5c3a21',c2:'#7e22ce',btn:'#be123c',accent:'#facc15',t:'Ofertas de Páscoa para adoçar o seu dia.',fx:['🐰','🌸','✨'],deco:'eggs'},
+ maes:{n:'Dia das Mães',e:'💐',c1:'#831843',c2:'#be123c',btn:'#9d174d',accent:'#f5b301',t:'Dia das Mães: presentes que emocionam.',fx:['💗','🌸'],deco:'hearts'},
+ namorados:{n:'Dia dos Namorados',e:'❤️',c1:'#7f1d1d',c2:'#be123c',btn:'#9d174d',accent:'#f5b301',t:'Dia dos Namorados: ofertas para quem você ama.',fx:['❤️','💕'],deco:'hearts'},
+ junina:{n:'Festa Junina',e:'🌽',c1:'#7c2d12',c2:'#a64b0a',btn:'#166534',accent:'#facc15',t:'Arraiá de ofertas: preço bom no clima junino.',fx:['🌽','🎈','✨'],deco:'bunting'},
+ pais:{n:'Dia dos Pais',e:'👔',c1:'#0f3d63',c2:'#1e6fb8',btn:'#0f766e',accent:'#f5b301',t:'Dia dos Pais: escolhas que ele vai gostar.',fx:[],deco:'ties'},
+ criancas:{n:'Dia das Crianças',e:'🧸',c1:'#5b21b6',c2:'#b45309',btn:'#be123c',accent:'#facc15',t:'Dia das Crianças: ofertas que fazem a alegria.',fx:['🎈','⭐','✨'],deco:'balloons'},
+ black:{n:'Black Friday',e:'⚡',c1:'#111111',c2:'#8a6d00',btn:'#b91c1c',accent:'#f5b301',t:'Black Friday: as melhores ofertas do ano.',fx:[],deco:'stars'},
+ natal:{n:'Natal',e:'🎄',c1:'#0b3b2e',c2:'#b91c1c',btn:'#b91c1c',accent:'#f5b301',t:'Feliz Natal! Achados para presentear com economia.',fx:['❄️','❄️','✨'],deco:'hats'}};
 export function themeOn(s){const c=s?.theme_cfg;if(!c||!c.on)return null;const d=new Date(),td=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
  if(c.start&&td<c.start)return null;if(c.end&&td>c.end)return null;
  const b=c.key==='custom'?{n:'Personalizado',e:c.custom?.emoji||'✨',c1:c.custom?.c1||'#0b2a5b',c2:c.custom?.c2||'#1e6bff',btn:c.custom?.btn||'#1e6bff',t:'',fx:c.custom?.emoji?[c.custom.emoji]:[]}:THEMES[c.key];
@@ -66,9 +66,28 @@ const EP='M20 2C30 2 38 22 38 34C38 45 30 50 20 50C10 50 2 45 2 34C2 22 10 2 20 
 const eggIn=(p,id)=>`<defs><clipPath id="${id}"><path d="${EP}"/></clipPath></defs><path d="${EP}" fill="${p[0]}"/><g clip-path="url(#${id})"><rect x="0" y="17" width="40" height="7" fill="${p[1]}"/><polyline points="0,35 5,30 10,35 15,30 20,35 25,30 30,35 35,30 40,35" fill="none" stroke="${p[2]}" stroke-width="4"/>${[10,20,30].map(x=>`<circle cx="${x}" cy="44" r="3" fill="${p[3]}"/>`).join('')}<circle cx="14" cy="9" r="2.5" fill="${p[3]}"/><circle cx="26" cy="9" r="2.5" fill="${p[3]}"/></g><path d="${EP}" fill="none" stroke="#0003" stroke-width="1"/>`;
 const tieIn=(c,id)=>`<defs><clipPath id="${id}"><polygon points="9,12 21,12 25,52 15,60 5,52"/></clipPath></defs><polygon points="9,12 21,12 25,52 15,60 5,52" fill="${c[0]}"/><g clip-path="url(#${id})" stroke="${c[1]}" stroke-width="3">${[20,32,44,56,68].map(y=>`<line x1="0" y1="${y}" x2="30" y2="${y-18}"/>`).join('')}</g><polygon points="11,1 19,1 21,12 9,12" fill="${c[0]}"/><polygon points="11,1 19,1 21,12 9,12" fill="#0003"/>`;
 const HATSVG=SV+'viewBox="0 0 64 48"><path d="M10 36 L34 6 L54 36 Z" fill="#d62828"/><path d="M34 6 L54 36 L44 36 Z" fill="#b71c1c"/><rect x="6" y="31" width="52" height="13" rx="6.5" fill="#fff"/><circle cx="34" cy="6" r="6" fill="#fff"/></svg>';
+const HEART_PATH='M20 35C8 26 3 20 3 13.5 3 7.5 8 3 13.5 3c3 0 5.4 1.4 6.5 3.8C21.1 4.4 23.5 3 26.5 3 32 3 37 7.5 37 13.5 37 20 32 26 20 35Z';
+const STAR_PATH='M20 2l5.2 11.4L38 15l-9 8.7 2.3 12.3L20 30.2 8.7 36l2.3-12.3L2 15l12.8-1.6z';
+const heartIn=c=>`<path d="${HEART_PATH}" fill="${c}" stroke="#00000018"/>`;
+const starIn=c=>`<path d="${STAR_PATH}" fill="${c}" stroke="#00000018"/>`;
+const balloonIn=(a,b)=>`<ellipse cx="16" cy="16" rx="12" ry="15" fill="${a}"/><path d="M16 31l-3 4h6z" fill="${a}"/><path d="M16 35c-3 7 4 9 0 17" fill="none" stroke="${b}" stroke-width="1.5"/><ellipse cx="12" cy="11" rx="3" ry="5" fill="#ffffff55"/>`;
+const pencilIn=(a,b)=>`<polygon points="10,1 14,10 6,10" fill="#f8d7a0"/><rect x="6" y="10" width="8" height="33" fill="${a}"/><rect x="6" y="43" width="8" height="6" fill="${b}"/><path d="M10 1l2 9h-4z" fill="#334155"/><line x1="6" y1="16" x2="14" y2="16" stroke="#00000022"/>`;
+const confettiIn=(a,b,c)=>`<rect x="4" y="6" width="7" height="3" rx="1" fill="${a}" transform="rotate(24 7 7)"/><rect x="24" y="4" width="8" height="3" rx="1" fill="${b}" transform="rotate(-18 28 5)"/><circle cx="18" cy="12" r="2.5" fill="${c}"/><rect x="28" y="22" width="6" height="3" rx="1" fill="${a}" transform="rotate(38 31 23)"/><circle cx="8" cy="26" r="2" fill="${b}"/><path d="M16 28l4 8" stroke="${c}" stroke-width="2"/>`;
+const art=(vb,inner)=>_u(SV+`viewBox="${vb}">${inner}</svg>`);
+const xmasStrip=_c(SV+'width="240" height="30" viewBox="0 0 240 30"><path d="M0 5 Q20 14 40 5 T80 5 T120 5 T160 5 T200 5 T240 5" fill="none" stroke="#14532d" stroke-width="3"/>'+[20,60,100,140,180,220].map((x,i)=>`<circle cx="${x}" cy="${8+(i%2?6:2)}" r="4" fill="${['#f5b301','#ef4444','#fff7ed','#22c55e'][i%4]}" stroke="#00000022"/>`).join('')+'<path d="M0 24 Q20 18 40 24 T80 24 T120 24 T160 24 T200 24 T240 24" fill="none" stroke="#166534" stroke-width="2" opacity=".7"/></svg>');
+const heartStrip=_c(SV+'width="240" height="30">'+[0,40,80,120,160,200].map((x,i)=>`<g transform="translate(${x+4},1) scale(.55)">${heartIn(i%2?'#be123c':'#f472b6')}</g>`).join('')+'</svg>');
+const balloonStrip=_c(SV+'width="240" height="34">'+[0,48,96,144,192].map((x,i)=>`<g transform="translate(${x+8},1) scale(.55)">${balloonIn(['#be123c','#f59e0b','#7e22ce','#0f766e','#1d4ed8'][i],'#64748b')}</g>`).join('')+'</svg>');
+const pencilStrip=_c(SV+'width="240" height="34">'+[0,40,80,120,160,200].map((x,i)=>`<g transform="translate(${x+10},0) rotate(${i%2?12:-10} 10 27) scale(.55)">${pencilIn(['#f5b301','#1d4ed8','#15803d','#be123c'][i%4],'#be123c')}</g>`).join('')+'</svg>');
+const starStrip=_c(SV+'width="240" height="30">'+[0,40,80,120,160,200].map((x,i)=>`<g transform="translate(${x+4},1) scale(.55)">${starIn(['#f5b301','#facc15','#d4af37'][i%3])}</g>`).join('')+'</svg>');
+const confettiStrip=_c(SV+'width="240" height="30">'+[0,30,60,90,120,150,180,210].map((x,i)=>`<g transform="translate(${x+2},0)">${confettiIn(['#be123c','#facc15','#4c1d95','#0f766e'][i%4],['#f59e0b','#ec4899','#22c55e'][i%3],'#1d4ed8')}</g>`).join('')+'</svg>');
 let TH=null,DK={},cc=0,AREA='all';
 export function makeDeco(d){
- if(d==='hats'){const h=_u(HATSVG);return{corner:[h],fxi:[h]}}
+ if(d==='hats'){const h=_u(HATSVG);return{corner:[h],fxi:[h],strip:xmasStrip}}
+ if(d==='confetti'){const C=[art('0 0 40 40',confettiIn('#be123c','#facc15','#4c1d95')),art('0 0 40 40',confettiIn('#0f766e','#f59e0b','#be123c'))];return{corner:C,fxi:C,strip:confettiStrip}}
+ if(d==='hearts'){const C=[art('0 0 40 40',heartIn('#be123c')),art('0 0 40 40',heartIn('#f472b6'))];return{corner:C,fxi:C,strip:heartStrip}}
+ if(d==='balloons'){const C=[art('0 0 32 54',balloonIn('#be123c','#64748b')),art('0 0 32 54',balloonIn('#f59e0b','#64748b')),art('0 0 32 54',balloonIn('#7e22ce','#64748b'))];return{corner:C,strip:balloonStrip}}
+ if(d==='pencils'){const C=[art('0 0 20 54',pencilIn('#f5b301','#be123c')),art('0 0 20 54',pencilIn('#1d4ed8','#be123c')),art('0 0 20 54',pencilIn('#15803d','#be123c'))];return{corner:C,strip:pencilStrip}}
+ if(d==='stars'){const C=[art('0 0 40 40',starIn('#f5b301')),art('0 0 40 40',starIn('#d4af37'))];return{corner:C,fxi:C,strip:starStrip}}
  if(d==='bunting')return{strip:_c(SV+'width="200" height="34"><line x1="0" y1="3" x2="200" y2="3" stroke="#5c3a21" stroke-width="2"/>'+['#d62828','#f4b400','#2e9e4f','#1e6bff','#ff7a00'].map((c,i)=>`<polygon points="${i*40+5},3 ${i*40+35},3 ${i*40+20},31" fill="${c}"/>`).join('')+'</svg>')};
  if(d==='eggs'){const E=PAL.map(p=>_u(SV+'viewBox="0 0 40 52">'+eggIn(p,'c')+'</svg>'));return{corner:E,fxi:E,strip:_c(SV+'width="200" height="34">'+PAL.slice(0,5).map((p,i)=>`<g transform="translate(${i*40+8},2) scale(.6)">${eggIn(p,'c'+i)}</g>`).join('')+'</svg>')}}
  if(d==='ties'){const V=SV+'viewBox="0 0 30 60">';return{corner:TC.map(c=>_u(V+tieIn(c,'t')+'</svg>')),ties:TC.map(c=>_u(V+tieIn(c,'t')+'</svg>')),tc:TC.map(c=>_c(V+tieIn(c,'t')+'</svg>')),
@@ -76,13 +95,14 @@ export function makeDeco(d){
  return{}}
 export function cornerDeco(){if(!TH||!DK.corner||AREA==='top')return '';const k=cc++,d=TH.deco;
  if(d==='ties'?k%2===0:k%2===1)return '';
- return `<img class=tdc style="width:${d==='hats'?34:d==='eggs'?28:22}px;transform:rotate(${d==='ties'?16:d==='eggs'?12:14}deg)" src="${DK.corner[k%DK.corner.length]}" alt="">`}
+ const sz={hats:34,eggs:28,hearts:24,balloons:26,pencils:22,stars:22,confetti:22}[d]||22,rt={hats:14,eggs:12,hearts:-10,balloons:8,pencils:-18,stars:12,confetti:0,ties:16}[d]??14;
+ return `<img class=tdc style="width:${sz}px;transform:rotate(${rt}deg)" src="${DK.corner[k%DK.corner.length]}" alt="">`}
 export function fitFx(){const f=document.getElementById('fx');if(!f||AREA!=='top')return;const b=document.querySelector('.car')||document.querySelector('.tbd')||document.querySelector('header');if(!b)return;const h=Math.round(b.getBoundingClientRect().bottom+window.scrollY);f.style.height=h+'px';f.style.setProperty('--fh',(h+40)+'px')}
 export function decorHero(){fitFx();const el=document.querySelector('.car');if(!el||!DK.ties)return;
  el.insertAdjacentHTML('beforeend',[['right:3%;top:-10px;width:30px;transform:rotate(14deg)',0],['right:12%;bottom:-16px;width:26px;transform:rotate(-20deg)',1],['right:21%;top:-14px;width:22px;transform:rotate(24deg)',2]].map(([s,i])=>`<img class=tie style="${s}" src="${DK.ties[i]}" alt="">`).join(''))}
 const stripHtml=()=>DK.strip?`<div class=tbd style="background-image:url(${DK.strip})"></div>`:'';
 function logoDeco(){if(!TH)return '';
- if(TH.deco==='hats')return `<img class=tdl src="${DK.corner[0]}" style="width:30px;top:-12px;left:-8px;transform:rotate(-14deg)" alt="">`;
+ if(['hats','hearts','balloons','pencils','stars','confetti'].includes(TH.deco)){const sz={hats:30,hearts:24,balloons:26,pencils:22,stars:22,confetti:22}[TH.deco]||24,rt={hats:-14,hearts:-12,balloons:10,pencils:-18,stars:12,confetti:0}[TH.deco]??-12;return `<img class=tdl src="${DK.corner[0]}" style="width:${sz}px;top:-12px;left:-8px;transform:rotate(${rt}deg)" alt="">`}
  if(TH.deco==='eggs')return '<span class=tdl style="font-size:20px;top:-12px;left:-6px;transform:rotate(-12deg)">🐰</span>';
  if(TH.deco==='ties')return `<img src="${DK.ties[1]}" style="width:16px;transform:rotate(-10deg)" alt="">`;return ''}
 // ---- som de Natal (sintetizado no navegador: sem arquivo de áudio e sem direitos de terceiros; melodia de domínio público)
@@ -102,13 +122,15 @@ function initSound(){const b=document.createElement('button');b.id='snd';b.type=
  document.body.appendChild(b)}
 const TLINK=/^(https?:\/\/|[\w.\/?=&%-]+$)/i;
 function themeUi(th){if(!th)return '';const x=th.cfg,txt=x.text||(th.e+' '+th.t);
- let css='.tbar{background:var(--c2);color:#fff;text-align:center;font-size:.9rem;padding:8px 12px;font-weight:600}.tbar a{text-decoration:underline}#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:15}#fx i{position:absolute;top:-8vh;font-style:normal;animation:fx linear infinite;opacity:.85;will-change:transform}@keyframes fx{to{transform:translateY(var(--fh,112vh)) rotate(360deg)}}#fx.top{position:absolute;inset:0 0 auto 0;height:160px;z-index:25}#fx.top i{top:-30px}.logo{position:relative}.tdl{position:absolute;z-index:2;filter:drop-shadow(0 1px 1px #0004)}.tdc{position:absolute;top:-2px;right:4px;z-index:2;pointer-events:none;filter:drop-shadow(0 1px 2px #0003)}.tbd{height:34px;background-repeat:repeat-x;background-size:200px 34px}.car>.tie{position:absolute;z-index:2;pointer-events:none;filter:drop-shadow(0 2px 2px #0004)}';
+ document.documentElement.dataset.temaSazonal=th.cfg.key||'custom';
+ let css='.tbar{background:linear-gradient(100deg,var(--tb1,#0b1b33),var(--tb2,#1d4ed8) 55%,var(--tb3,#0b1b33));color:#fff;text-align:center;font-size:.9rem;padding:10px 14px;font-weight:700;letter-spacing:.01em;position:relative;z-index:26;box-shadow:0 3px 14px #0b1b3322}.tbar a{text-decoration:underline;text-underline-offset:2px}#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:4}#fx i{position:absolute;top:-8vh;font-style:normal;animation:fx linear infinite;opacity:.65;will-change:transform}@keyframes fx{to{transform:translateY(var(--fh,112vh)) rotate(360deg)}}#fx.top{position:absolute;inset:0 0 auto 0;height:170px;z-index:5}#fx.top i{top:-30px}.logo{position:relative}.tdl{position:absolute;z-index:3;filter:drop-shadow(0 2px 2px #0004)}.tdc{position:absolute;top:-2px;right:4px;z-index:2;pointer-events:none;filter:drop-shadow(0 1px 2px #0003)}.tbd{height:30px;background-repeat:repeat-x;background-size:auto 30px;background-position:center top;position:relative;z-index:2}.car>.tie{position:absolute;z-index:2;pointer-events:none;filter:drop-shadow(0 2px 2px #0004)}';
  if(DK.pat&&AREA!=='top')css+=`body{background-image:url(${DK.pat});background-size:260px 220px}.sh h2::after{content:"";display:inline-block;width:12px;height:24px;margin-left:6px;vertical-align:-4px;transform:rotate(12deg);background:url(${DK.tc[0]}) center/contain no-repeat}footer{position:relative}footer::before{content:"";position:absolute;right:16px;top:-14px;width:26px;height:52px;transform:rotate(-16deg);background:url(${DK.tc[3]}) center/contain no-repeat}`;
- document.head.insertAdjacentHTML('beforeend','<style>'+css+'</style>');
+ const old=document.getElementById('theme-css');if(old)old.remove();document.head.insertAdjacentHTML('beforeend','<style id=theme-css>'+css+'</style>');
  if(x.fx!==false&&th.fx?.length&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const f=document.createElement('div');f.id='fx';if(AREA==='top')f.className='top';f.setAttribute('aria-hidden','true');
   for(let k=0;k<(AREA==='top'?12:16);k++){const i=document.createElement('i');
    if(th.deco==='hats'&&k%5===2)i.innerHTML=`<img src="${DK.fxi[0]}" width="26" alt="">`;
    else if(th.deco==='eggs')i.innerHTML=k%4===3?'🐰':`<img src="${DK.fxi[k%6]}" width="24" alt="">`;
+   else if(['hearts','stars','confetti'].includes(th.deco)&&k%4===1)i.innerHTML=`<img src="${DK.fxi[k%DK.fxi.length]}" width="22" alt="">`;
    else i.textContent=th.fx[k%th.fx.length];
    i.style.cssText='left:'+Math.random()*100+'%;font-size:'+(14+Math.random()*14)+'px;animation-duration:'+(AREA==='top'?5+Math.random()*5:9+Math.random()*9)+'s;animation-delay:-'+Math.random()*14+'s';f.appendChild(i)}document.body.appendChild(f)}
  return '<div class=tbar>'+(x.link&&TLINK.test(x.link)?'<a href="'+esc(x.link)+'">'+esc(txt)+'</a>':esc(txt))+'</div>'}
@@ -176,6 +198,7 @@ export async function boot(){
  if(error)console.warn('configurações: usando o padrão',error.message);
  S={...DEF,...(data?.data||{})};S.name=String(S.name||DEF.name).replace(/\s+/g,' ').trim();
  const th=themeOn(S);TH=th;DK=th?makeDeco(th.deco):{};AREA=th&&th.cfg.area==='top'?'top':'all';
+ if(th)document.documentElement.dataset.temaSazonal=th.cfg.key||'custom';else delete document.documentElement.dataset.temaSazonal;
  // cores: painel › Aparência › "Usar minhas cores personalizadas". Desligado (padrão) = cores nativas da marca (azul-marinho
  // #0b2a5b + azul #1a5fd6, definidas no css/style.css); ligado = as cores escolhidas no painel. Temas sazonais trocam as cores no período do tema.
  {const ok=c=>/^#[0-9a-f]{6}$/i.test(String(c||'').trim()),use=th&&th.cfg.colors!==false?th:S.cores_proprias===true?S:{},r=document.documentElement.style;
