@@ -32,10 +32,10 @@ const store = oneLine(S.name) || 'Compras Rápidas Andrade';
 const storeDesc = oneLine(S.seo_desc || 'Vitrine de ofertas com produtos selecionados da Shopee, Mercado Livre e outras lojas parceiras. Compare, escolha e finalize a compra direto na loja.');
 const storeImg = S.logo || SITE + 'icon-512.png';
 // Imagem da prévia da página inicial: o WhatsApp não mostra .webp de forma confiável,
-// então, se a logo for .webp, usa a og-image.jpg do site (1200x630, feita a partir da logo).
+// então, se a logo for .webp, usa a og-image-v2.jpg do site (1200x630, feita a partir da logo).
 const isWebp = u => /\.webp(\?|#|$)/i.test(u || '');
-const homeImg = S.og_image || (S.logo && !isWebp(S.logo) ? S.logo : SITE + 'og-image.jpg');
-const homeImgMeta = homeImg === SITE + 'og-image.jpg'
+const homeImg = S.og_image || (S.logo && !isWebp(S.logo) ? S.logo : SITE + 'og-image-v2.jpg');
+const homeImgMeta = homeImg === SITE + 'og-image-v2.jpg'
   ? '<meta property=og:image:type content=image/jpeg><meta property=og:image:width content=1200><meta property=og:image:height content=630>' : '';
 const homeTitle = store + ' — Ofertas selecionadas de lojas parceiras';
 
