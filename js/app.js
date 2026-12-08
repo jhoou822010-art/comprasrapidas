@@ -176,7 +176,9 @@ export async function boot(){
  {const ok=c=>/^#[0-9a-f]{6}$/i.test(String(c||'').trim()),use=th&&th.cfg.colors!==false?th:S.cores_proprias===true?S:{},r=document.documentElement.style;
   if(ok(use.c1))r.setProperty('--c1',use.c1);if(ok(use.c2))r.setProperty('--c2',use.c2);if(ok(use.btn)){r.setProperty('--btn',use.btn);r.setProperty('--btn-h',use.btn)}}
  const t=document.querySelector('title[data-auto]');if(t&&S.seo_title)document.title=String(S.seo_title).replace(/\s+/g,' ').trim(); // só o Início usa o título do painel
- if(S.favicon&&/^https:\/\//.test(S.favicon)){let l=document.querySelector('link[rel=icon]');if(l)l.href=S.favicon}
+ // O favicon oficial fica em /favicon.ico. O painel só define um ícone alternativo
+ // quando a página não trouxe o ícone estático (ex.: páginas antigas ou externas).
+ if(S.favicon&&/^https:\/\//.test(S.favicon)&&!document.querySelector('link[rel="icon"][href="/favicon.ico"]')){let l=document.querySelector('link[rel=icon]');if(l)l.href=S.favicon}
  shell();
  if(th&&th.cfg.key==='natal'&&th.cfg.snd)initSound();
  fitFx();addEventListener('load',fitFx);addEventListener('resize',fitFx);
