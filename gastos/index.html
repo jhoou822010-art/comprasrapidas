@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Meu Controle de Gastos</title>
+<meta name="description" content="Controle financeiro pessoal com lançamento por voz, planilhas mensais e dados guardados só no seu aparelho.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1e4fd8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Meus Gastos">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-inicio" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-despesas" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></symbol>
+    <symbol id="i-entradas" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+    <symbol id="i-contas" viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6M9 15h4"/></symbol>
+    <symbol id="i-cartoes" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></symbol>
+    <symbol id="i-mais" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-mais-op" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-editar" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></symbol>
+    <symbol id="i-lixo" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-baixar" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+    <symbol id="i-subir" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 21h16"/></symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.5 9.5 8 11 4.5-1.5 8-6 8-11V5z"/></symbol>
+    <symbol id="i-cadeado" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-esq" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="i-dir" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-planilha" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8M12 11v8"/></symbol>
+    <symbol id="i-vassoura" viewBox="0 0 24 24"><path d="M19 3 11 11M7 11h8l-1 10H8zM9 15v4M12 15v4"/></symbol>
+    <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v4M12 17h.01"/></symbol>
+    <symbol id="i-teclado" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></symbol>
+    <symbol id="i-compartilhar" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+    <symbol id="i-banco" viewBox="0 0 24 24"><path d="M3 10 12 4l9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/></symbol>
+  </defs>
+</svg>
+
+<div id="bloqueio" class="bloqueio" hidden>
+  <div class="bloqueio-caixa">
+    <svg class="ic ic-g"><use href="#i-cadeado"/></svg>
+    <h1>Meu Controle de Gastos</h1>
+    <p>Digite seu PIN para abrir</p>
+    <form id="formPin" autocomplete="off">
+      <input id="campoPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" aria-label="PIN" autocomplete="off">
+      <button class="btn btn-pri btn-bloco" type="submit">Desbloquear</button>
+    </form>
+    <p id="pinErro" class="erro" role="alert"></p>
+    <details class="ajuda-pin"><summary>Esqueci o PIN</summary>
+      <p>O PIN não pode ser recuperado. Para voltar a usar o app sem ele é preciso apagar os dados do site nas configurações do navegador (isso apaga todos os lançamentos deste aparelho). Depois, restaure o seu último backup JSON em Mais &gt; Backup.</p>
+    </details>
+  </div>
+</div>
+
+<header class="topo">
+  <div class="marca"><img src="icons/icon.svg" alt="" width="28" height="28"><span>Meu Controle de Gastos</span></div>
+  <div class="mesnav" aria-label="Mês selecionado">
+    <button class="btn-ic" data-acao="mes" data-d="-1" aria-label="Mês anterior"><svg class="ic"><use href="#i-esq"/></svg></button>
+    <button id="mesNome" class="mesnome" data-acao="mesHoje" title="Voltar ao mês atual"></button>
+    <button class="btn-ic" data-acao="mes" data-d="1" aria-label="Próximo mês"><svg class="ic"><use href="#i-dir"/></svg></button>
+  </div>
+  <button class="btn-ic topo-mais" data-acao="ir" data-v="mais" aria-label="Mais: fechamento, backup e configurações"><svg class="ic"><use href="#i-mais"/></svg></button>
+</header>
+
+<div id="faixas"></div>
+<main id="conteudo" tabindex="-1"><p class="carregando">Carregando…</p></main>
+
+<nav class="abas" aria-label="Navegação principal">
+  <button data-acao="ir" data-v="inicio"><svg class="ic"><use href="#i-inicio"/></svg><span>Início</span></button>
+  <button data-acao="ir" data-v="despesas"><svg class="ic"><use href="#i-despesas"/></svg><span>Despesas</span></button>
+  <button data-acao="ir" data-v="entradas"><svg class="ic"><use href="#i-entradas"/></svg><span>Entradas</span></button>
+  <button class="aba-mic" data-acao="voz" aria-label="Lançar por voz"><svg class="ic"><use href="#i-mic"/></svg></button>
+  <button data-acao="ir" data-v="contas"><svg class="ic"><use href="#i-contas"/></svg><span>Contas</span></button>
+  <button data-acao="ir" data-v="cartoes"><svg class="ic"><use href="#i-cartoes"/></svg><span>Cartões</span></button>
+</nav>
+
+<dialog id="folha" class="folha" aria-labelledby="folhaTitulo">
+  <div class="folha-topo"><h2 id="folhaTitulo"></h2><button class="btn-ic" data-acao="fecharFolha" aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+  <div id="folhaCorpo" class="folha-corpo"></div>
+</dialog>
+<dialog id="confirma" class="folha folha-peq" aria-labelledby="confTitulo">
+  <div class="folha-topo"><h2 id="confTitulo"></h2></div>
+  <div id="confCorpo" class="folha-corpo"></div>
+</dialog>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
