@@ -36,7 +36,7 @@ class RemoteController(
     private val scope: CoroutineScope,
     private val identity: DeviceIdentity,
     private val store: ServerStore,
-    private val http: OkHttpClient = OkHttpClient(),
+    @Volatile var http: OkHttpClient = OkHttpClient(),
     /** Endereço mais recente de um computador pareado (descoberta mDNS); nulo usa o último conhecido. */
     var resolveEndpoint: (PairedServer) -> Endpoint? = { null },
     var autoReconnect: Boolean = true,
@@ -77,12 +77,23 @@ class RemoteController(
 
     // ------------------------------------------------------------------ Conexão
 
-    /** Inicia o pareamento com um computador. A interface acompanha por [state] e envia o código com [submitCode]. */
+    /**
+     * Pareia com um computador (ou, se ele já estiver pareado, apenas conecta). A interface acompanha por [state]
+     * e envia o código digitado com [submitCode].
+     */
     fun pair(endpoint: Endpoint) = start {
         _state.value = ConnState.Connecting(endpoint.name ?: endpoint.host)
         val conn = WsConnection.open(http, endpoint, expectedFingerprint = null)
         try {
             val hello = Handshake.readHello(conn)
+            // Já pareado com este computador: reconecta com o certificado fixado (nunca autentica sem pinagem).
+            store.find(hello.serverId)?.let { known ->
+                conn.cancel()
+                val moved = known.withHost(endpoint.host, endpoint.port)
+                store.save(moved)
+                maintain(moved, null)
+                return@start
+            }
             val ch = Handshake.startPairing(conn, hello, identity)
             var attempts = 3
             var error: String? = null

@@ -1,0 +1,22 @@
+AND Remote Desktop
+==================
+
+Transforma o seu celular Android em mouse, teclado e controle multimídia deste computador, pela rede Wi-Fi local.
+
+Primeiro uso
+1. Abra o AND Remote (ícone perto do relógio). No primeiro uso a janela "Parear novo dispositivo" abre sozinha.
+2. No celular, abra o app AND Remote e toque em "Parear" ao lado do nome deste computador.
+3. O computador mostra um código de 6 números. Digite-o no celular.
+4. Confira o nome do celular e clique em "Permitir" no computador.
+
+Segurança
+- Só funciona na rede local; nenhuma porta é aberta para a internet (regras de firewall apenas para redes Privadas).
+- Cada celular tem uma chave própria; remova-o a qualquer momento em "Dispositivos pareados".
+- "Desconectar agora" no menu do ícone encerra a sessão na hora.
+- O Windows bloqueia comandos em janelas de administrador e na tela de UAC; o AND Remote não tenta contornar isso.
+
+Se o celular não encontrar o computador
+- Confirme que os dois estão no mesmo Wi-Fi e que a rede está marcada como "Privada" no Windows.
+- Use "Conectar por IP" no celular com o endereço mostrado no menu do ícone (porta 47800).
+
+Dados ficam em %APPDATA%\AND Remote (chaves protegidas pelo Windows/DPAPI) e registros em %LOCALAPPDATA%\AND Remote\logs.

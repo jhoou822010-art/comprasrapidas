@@ -176,6 +176,15 @@ class IntegrationWithWindowsServerTest {
     }
 
     @Test
+    fun pairing_an_already_paired_computer_just_connects() {
+        pairAndConnect()
+        ctl.disconnect()
+        ctl.pair(Endpoint("127.0.0.1", host.port)) // ex.: "Conectar por IP" de novo
+        waitState { it is ConnState.Connected }
+        assertEquals(1, store.all().size)
+    }
+
+    @Test
     fun pairing_denied_on_computer_is_reported() {
         host.cmd("open"); host.expect("OK open")
         ctl.pair(Endpoint("127.0.0.1", host.port))

@@ -26,4 +26,3 @@ if __name__ == "__main__":
     icon(256).save(res + "app.ico", sizes=[(s, s) for s in (16, 20, 24, 32, 40, 48, 64, 128, 256)])
     icon(256, (46, 204, 113, 255)).save(res + "connected.ico", sizes=[(s, s) for s in (16, 20, 24, 32, 40, 48, 64)])
     icon(512).save("docs/img/logo.png")
-    icon(150).save("windows/installer/logo150.png")

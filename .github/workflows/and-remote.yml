@@ -1,0 +1,119 @@
+# AND Remote: compila e testa o servidor Windows e o app Android, gera o APK e o instalador.
+# Artefatos de cada execução: aba Actions > "AND Remote" > execução > Artifacts.
+# Na branch main (ou "Run workflow"), também publica em Releases > "AND Remote".
+#
+# Opcional, para atualizar o app sem desinstalar: segredos ANDREMOTE_KEY_BASE64 (keystore .jks em base64)
+# e ANDREMOTE_KEY_PASS (senha; alias "andremote"). Sem eles o APK é assinado com uma chave de depuração nova.
+name: AND Remote
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['main', 'claude/**']
+    paths: ['AND-Remote/**', '.github/workflows/and-remote.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: and-remote-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  server-and-integration:
+    name: Servidor (.NET) + integração Kotlin x C#
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: '10.0.x' }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - name: Testes do núcleo do servidor
+        run: dotnet test AND-Remote/tests/AndRemote.Core.Tests --logger "console;verbosity=normal"
+      - name: Host de teste para a integração
+        run: dotnet build AND-Remote/tests/AndRemote.TestHost
+      - name: Testes do núcleo do app + integração real com o servidor
+        working-directory: AND-Remote/android
+        run: ./gradlew -PcoreOnly=true :core:test --console=plain
+
+  windows-input:
+    name: Windows real (SendInput)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: '10.0.x' }
+      - name: Testes de entrada reais no Windows
+        run: dotnet test AND-Remote/tests/AndRemote.Desktop.Tests --logger "console;verbosity=normal"
+
+  android:
+    name: APK Android
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - name: Chave de assinatura (opcional)
+        env:
+          KEY_B64: ${{ secrets.ANDREMOTE_KEY_BASE64 }}
+          KEY_PASS: ${{ secrets.ANDREMOTE_KEY_PASS }}
+        run: |
+          if [ -n "$KEY_B64" ] && [ -n "$KEY_PASS" ]; then
+            echo "$KEY_B64" | base64 -d > "$RUNNER_TEMP/andremote.jks"
+            echo "ANDREMOTE_KEYSTORE=$RUNNER_TEMP/andremote.jks" >> "$GITHUB_ENV"
+            echo "ANDREMOTE_KEY_PASS=$KEY_PASS" >> "$GITHUB_ENV"
+          else
+            echo "::notice::Sem chave fixa: APK assinado com chave de depuração (para atualizar, desinstale a versão anterior)."
+          fi
+      - name: Compilar APK (release + lint)
+        working-directory: AND-Remote/android
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+          VERSION_NAME: 1.0.${{ github.run_number }}
+        run: ./gradlew :app:assembleRelease :app:lintRelease --console=plain
+      - name: Separar o APK
+        run: cp AND-Remote/android/app/build/outputs/apk/release/app-release.apk AND-Remote.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: AND-Remote-apk, path: AND-Remote.apk }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: android-lint, path: AND-Remote/android/app/build/reports/lint-results-release.html, if-no-files-found: ignore }
+
+  installer:
+    name: Instalador Windows
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: '10.0.x' }
+      - name: Publicar executável (win-x64, autocontido)
+        run: dotnet publish AND-Remote/windows/src/AndRemote.Desktop -c Release -r win-x64 -p:Version=1.0.${{ github.run_number }} -o AND-Remote/dist/windows
+      - name: Gerar instalador (NSIS)
+        run: |
+          sudo apt-get install -y -qq nsis
+          cd AND-Remote/windows/installer
+          makensis -V2 -DVERSION=1.0.${{ github.run_number }} -DSRCDIR=../../dist/windows -DOUTFILE=../../../AND-Remote-Desktop-Setup.exe AndRemote.nsi
+      - uses: actions/upload-artifact@v4
+        with: { name: AND-Remote-Desktop-Setup, path: AND-Remote-Desktop-Setup.exe }
+
+  release:
+    name: Publicar em Releases
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+    needs: [server-and-integration, windows-input, android, installer]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { merge-multiple: true }
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: and-remote-latest
+          name: AND Remote
+          make_latest: false
+          body: |
+            AND Remote ${{ github.run_number }} — controle o computador Windows pelo celular Android, pela rede Wi-Fi local.
+            - AND-Remote.apk: instale no celular (Android 10 ou superior).
+            - AND-Remote-Desktop-Setup.exe: instale no computador (Windows 10/11, 64 bits).
+          files: |
+            AND-Remote.apk
+            AND-Remote-Desktop-Setup.exe
