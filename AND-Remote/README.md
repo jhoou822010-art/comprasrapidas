@@ -29,7 +29,7 @@ AND Remote turns your Android phone into a **mouse, keyboard, media remote and p
 
 **PC (AND Remote Desktop)**
 - Tray icon showing status and the active device.
-- A pairing window with a temporary code and Allow/Deny buttons.
+- A pairing window with a temporary code and Permitir/Recusar (Allow/Deny) buttons.
 - Device list with removal (revocation).
 - "Disconnect now", optional autostart with Windows, and a log.
 - Installer that adds firewall rules limited to the local network and private profile, plus a clean uninstall.
@@ -37,7 +37,7 @@ AND Remote turns your Android phone into a **mouse, keyboard, media remote and p
 ## Install
 
 ### 1. On the PC
-1. Download `AND-Remote-Desktop-Setup-1.0.0.exe`:
+1. Download the installer `AND-Remote-Desktop-Setup.exe`:
    - **Actions** tab → workflow **AND Remote** → artifact `AND-Remote-Desktop-Setup`;
    - or the `and-remote-latest` release, when the build runs on `main`.
 2. Run it and accept the UAC prompt. Administrator rights are only needed to install in Program Files and create the firewall rules.
@@ -53,13 +53,13 @@ AND Remote turns your Android phone into a **mouse, keyboard, media remote and p
 2. The phone must be on the **same Wi‑Fi** as the PC.
 
 ## First pairing
-1. On the PC: right-click the tray icon → **Pair new phone**. A window opens. On first run it opens by itself.
-2. In the app, the PC appears under "PCs on the network". Tap it. If it doesn't appear, use **Enter IP manually** with the address shown in the PC's menu.
+1. On the PC: right-click the tray icon → **Parear novo dispositivo…**. A window opens. On first run it opens by itself.
+2. In the app, the PC appears under "Encontrados na rede". Tap **Parear**. If it doesn't appear, use **Conectar por IP** with the address shown in the PC's menu.
 3. Type the **6-digit code** shown on the PC screen.
-4. On the PC, check the phone's name and click **Allow**.
+4. On the PC, check the phone's name and click **Permitir**.
 5. Done. Next time the app connects by itself, with no new code.
 
-To remove a phone, open **Paired devices → Remove** on the PC. Its access is cut off right away. To forget the PC on the phone, open **Settings → Forget this PC**.
+To remove a phone, open **Dispositivos pareados… → Remover** on the PC. Its access is cut off right away. To forget the PC on the phone, open **Ajustes → Esquecer** next to the PC; this also removes the phone on the PC.
 
 ## Update
 Install the new version over the old one. Pairings and settings are kept; they live in `%APPDATA%\AND Remote`. On the phone, install the new APK over the old one. It is signed with the same key, see "Build".
@@ -73,9 +73,9 @@ Install the new version over the old one. Pairings and settings are kept; they l
 ### Windows / server (Linux or Windows, .NET 10 SDK)
 ```bash
 cd windows
-dotnet test ../tests/AndRemote.Core.Tests                    # 66 protocol/security/session tests
+dotnet test ../tests/AndRemote.Core.Tests                    # 67 protocol/security/session tests
 dotnet publish src/AndRemote.Desktop -c Release -r win-x64 -o ../dist/windows
-cd installer && makensis AndRemote.nsi                     # gera ../dist/AND-Remote-Desktop-Setup-1.0.0.exe
+cd installer && makensis AndRemote.nsi                     # creates ../dist/AND-Remote-Desktop-Setup-1.0.0.exe
 ```
 The `tests/AndRemote.Desktop.Tests` tests run only on Windows. They inject real input with SendInput into a test window.
 
@@ -85,7 +85,7 @@ cd android
 ./gradlew -PcoreOnly=true :core:test   # includes real integration with the C# server (needs .NET 10 and the TestHost built)
 ./gradlew :app:assembleRelease          # APK in app/build/outputs/apk/release/
 ```
-To sign with your own key, set `ANDREMOTE_KEYSTORE`, `ANDREMOTE_KEYSTORE_PASS`, `ANDREMOTE_KEY_ALIAS` and `ANDREMOTE_KEY_PASS`. Without them, the release APK is signed with the debug key, which is fine for personal use. Keep the same key across versions so updates install over each other.
+To sign with your own key, set `ANDREMOTE_KEYSTORE` (a .jks file with alias `andremote`) and `ANDREMOTE_KEY_PASS`. In CI, the optional `ANDREMOTE_KEY_BASE64` secret does the same. Without them, the release APK is signed with the debug key, which is fine for personal use. Keep the same key across versions so updates install over each other.
 
 ### CI
 `.github/workflows/and-remote.yml` builds and tests everything:
@@ -103,14 +103,14 @@ To sign with your own key, set `ANDREMOTE_KEYSTORE`, `ANDREMOTE_KEYSTORE_PASS`, 
 - Connections only from local network addresses, and firewall rules limited to the local subnet. No port is opened to the internet.
 - UAC, the lock screen and administrator windows are not bypassed. The app shows a notice when Windows blocks input.
 
-Details: `docs/SECURITY.md`. Architecture: `docs/ARCHITECTURE.md`. Tests: `docs/TESTS.md`.
+Details: `docs/SECURITY.md`. Architecture: `docs/ARCHITECTURE.md`. Tests: `docs/TESTS.md`. Real-device acceptance checklist: `docs/ACCEPTANCE.md`.
 
 ## Troubleshooting
 | Symptom | What to do |
 |---|---|
-| The PC doesn't appear in the list | Same Wi‑Fi? Network set as **Private**? Some routers block multicast (mDNS): use **Enter IP manually**. Guest networks usually isolate devices. |
+| The PC doesn't appear in the list | Same Wi‑Fi? Network set as **Private**? Some routers block multicast (mDNS): use **Conectar por IP**. Guest networks usually isolate devices. |
 | "Could not connect" | Check that AND Remote is running on the PC (tray icon), and that the firewall allows "AND Remote" on private networks. |
 | "Pairing locked" | Too many wrong codes. Wait 5 minutes. |
 | "Certificate changed" | The PC was reinstalled with its data deleted. Forget the PC in the app and pair again. |
 | Mouse doesn't move over some windows | Windows blocks input into windows running as administrator and the UAC screen. This is a system protection. |
-| Log | Tray menu → **Open log** (`%LOCALAPPDATA%\AND Remote\logs`). |
+| Log | Tray menu → **Abrir registro (log)** (`%LOCALAPPDATA%\AND Remote\logs`). |
