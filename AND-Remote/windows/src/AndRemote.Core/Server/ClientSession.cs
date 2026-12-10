@@ -33,6 +33,8 @@ internal sealed partial class ClientSession : IDisposable
     private long _lastWarn;
 
     public SessionInfo? Info { get; private set; }
+    private string? _authenticatedDeviceId; // lido pela bomba de recepção (outra thread)
+    private Task? _terminating;
 
     public ClientSession(RemoteServer server, WebSocket ws, string ip)
     {
@@ -122,6 +124,7 @@ internal sealed partial class ClientSession : IDisposable
         _srv.Devices.Touch(did);
         // A sessão passa a ser a ativa antes de confirmar ao celular (revogação/substituição a enxergam de imediato).
         Info = new SessionInfo(did, device.Name, _ip, _srv.Time.GetUtcNow());
+        Volatile.Write(ref _authenticatedDeviceId, did);
         _srv.Activate(this);
         await SendAsync(Out.Build(MessageTypes.AuthOk, ("m", CryptoUtil.B64(SessionAuth.ServerMac(device.Key, _nonceS, nonceC)))), ct).ConfigureAwait(false);
         return true;
@@ -416,6 +419,10 @@ internal sealed partial class ClientSession : IDisposable
                     await FailAsync(ErrorCodes.BadMessage, "Mensagem inválida.", ct).ConfigureAwait(false);
                     return;
                 }
+                // "unpair" vale na hora em que chega: se outra conexão substituir esta sessão antes de a fila ser
+                // processada, o pedido do celular para ser esquecido não pode se perder junto com a fila.
+                if (msg.Type == MessageTypes.Unpair && Volatile.Read(ref _authenticatedDeviceId) is { } did)
+                    _srv.Devices.Remove(did);
                 if (!_inbox.Writer.TryWrite(new Queued(msg, _srv.Time.GetTimestamp())))
                 {
                     await FailAsync(ErrorCodes.RateLimited, "Fila de comandos cheia.", ct).ConfigureAwait(false);
@@ -517,7 +524,7 @@ internal sealed partial class ClientSession : IDisposable
     {
         if (Interlocked.Exchange(ref _terminated, 1) == 1) return;
         try { _stopInput.Cancel(); } catch (ObjectDisposedException) { return; }
-        _ = Task.Run(async () =>
+        _terminating = Task.Run(async () =>
         {
             try
             {
@@ -540,6 +547,12 @@ internal sealed partial class ClientSession : IDisposable
     /// <summary>Chamado ao fim: espera o handshake de fechamento (até 1 s) para que a última mensagem chegue ao celular.</summary>
     public async Task FinishAsync()
     {
+        // Se Terminate está enviando a mensagem final (revoked/bye/replaced), ela precisa sair antes do fechamento.
+        if (Volatile.Read(ref _terminating) is { } terminating)
+        {
+            try { await terminating.WaitAsync(TimeSpan.FromSeconds(3)).ConfigureAwait(false); }
+            catch (TimeoutException) { }
+        }
         await CloseAsync(WebSocketCloseStatus.NormalClosure, CancellationToken.None).ConfigureAwait(false);
         if (_pump is null) return;
         try { await _pump.WaitAsync(TimeSpan.FromSeconds(1)).ConfigureAwait(false); }

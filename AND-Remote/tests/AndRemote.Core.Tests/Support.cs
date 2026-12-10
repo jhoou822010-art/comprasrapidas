@@ -26,11 +26,14 @@ public sealed class RecordingSink : IInputSink
     private readonly List<InputStep> _steps = [];
     private readonly SemaphoreSlim _signal = new(0);
     public int AcceptLimit { get; set; } = int.MaxValue;
+    /// <summary>Atraso por chamada, para simular o Windows ocupado e manter comandos parados na fila.</summary>
+    public int DelayMs { get; set; }
 
     public int Send(ReadOnlySpan<InputStep> steps)
     {
         lock (_steps) _steps.AddRange(steps.ToArray());
         _signal.Release();
+        if (DelayMs > 0) Thread.Sleep(DelayMs);
         return Math.Min(steps.Length, AcceptLimit);
     }
 

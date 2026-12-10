@@ -235,6 +235,25 @@ public class SessionTests
     }
 
     [Fact]
+    public async Task Unpair_is_not_lost_when_a_new_connection_replaces_the_session()
+    {
+        // O app esquece o PC e reconecta logo em seguida; o "unpair" ainda estava atrás de um comando lento na fila.
+        var (f, c) = await ConnectedAsync();
+        await using var _ = f; await using var __ = c;
+        var key = f.Devices.Find(PairingAndAuthTests.DeviceId)!.Key;
+        f.Sink.DelayMs = 500;
+        await c.CmdAsync("btn", new() { ["b"] = "l", ["a"] = "click" });
+        await f.Sink.WaitForAsync(s => s.Count > 0); // o consumidor está "ocupado" por 500 ms
+        await c.CmdAsync("unpair");
+
+        await using var again = await TestClient.ConnectAsync(f.Port, f.Identity.Fingerprint);
+        var r = await again.AuthAsync(PairingAndAuthTests.DeviceId, key);
+        Assert.Equal("err", r.GetProperty("t").GetString());
+        Assert.Equal("unknown_device", r.GetProperty("code").GetString());
+        Assert.Empty(f.Devices.All);
+    }
+
+    [Fact]
     public async Task Blocked_input_is_reported_to_phone()
     {
         var (f, c) = await ConnectedAsync();
