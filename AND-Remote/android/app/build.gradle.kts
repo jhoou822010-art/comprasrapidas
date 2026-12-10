@@ -53,7 +53,6 @@ android {
         // Problemas fatais bloqueiam o build de release; os demais vão para o relatório (revisado na auditoria).
         abortOnError = false
         textReport = true
-        textOutput = file("stdout")
         checkReleaseBuilds = true
     }
 }
