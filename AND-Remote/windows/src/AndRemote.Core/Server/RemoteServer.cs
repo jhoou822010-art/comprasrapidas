@@ -147,11 +147,14 @@ public sealed class RemoteServer : IAsyncDisposable
     }
 
     /// <summary>Desconexão imediata solicitada no computador.</summary>
-    public void DisconnectActive()
+    public void DisconnectActive() => EndActive("user", "Desconectado pelo computador.");
+
+    /// <summary>Encerra a sessão ativa. reason "user" (não reconectar) ou "shutdown" (o celular pode tentar depois).</summary>
+    private void EndActive(string reason, string message)
     {
         ClientSession? s;
         lock (_lock) s = _active;
-        s?.Terminate(Out.Build(MessageTypes.Bye, ("msg", "Desconectado pelo computador.")));
+        s?.Terminate(Out.Build(MessageTypes.Bye, ("reason", reason), ("msg", message)));
     }
 
     private void OnDeviceRemoved(string deviceId)
@@ -164,7 +167,8 @@ public sealed class RemoteServer : IAsyncDisposable
     public async ValueTask DisposeAsync()
     {
         Devices.DeviceRemoved -= OnDeviceRemoved;
-        DisconnectActive();
+        EndActive("shutdown", "O AND Remote foi fechado no computador.");
+        await Task.Delay(200).ConfigureAwait(false); // dá tempo da mensagem chegar
         if (_app is not null)
         {
             using var stop = new CancellationTokenSource(TimeSpan.FromSeconds(2));

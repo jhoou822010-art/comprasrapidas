@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/AndRemote.Core/AndRemote.Core.csproj" />
+    <Project Path="src/AndRemote.Desktop/AndRemote.Desktop.csproj" />
   </Folder>
 </Solution>
