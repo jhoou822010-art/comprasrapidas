@@ -32,14 +32,16 @@ class MainActivity : ComponentActivity() {
         vm.stopDiscovery()
     }
 
-    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
-        val useVolume = presentationVisible && vm.settings.value.volumeKeysForSlides && vm.state.value is ConnState.Connected
-        if (useVolume && (event.keyCode == KeyEvent.KEYCODE_VOLUME_DOWN || event.keyCode == KeyEvent.KEYCODE_VOLUME_UP)) {
-            if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
-                vm.controller.presentation(if (event.keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) "next" else "prev")
-            }
-            return true
-        }
-        return super.dispatchKeyEvent(event)
+    private fun volumeForSlides(keyCode: Int): Boolean =
+        (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN || keyCode == KeyEvent.KEYCODE_VOLUME_UP) &&
+            presentationVisible && vm.settings.value.volumeKeysForSlides && vm.state.value is ConnState.Connected
+
+    override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
+        if (!volumeForSlides(keyCode)) return super.onKeyDown(keyCode, event)
+        if (event.repeatCount == 0) vm.controller.presentation(if (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) "next" else "prev")
+        return true // consome a tecla: o volume do celular não muda enquanto controla slides
     }
+
+    override fun onKeyUp(keyCode: Int, event: KeyEvent): Boolean =
+        volumeForSlides(keyCode) || super.onKeyUp(keyCode, event)
 }

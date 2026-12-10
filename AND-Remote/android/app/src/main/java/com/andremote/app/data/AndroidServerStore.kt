@@ -1,5 +1,6 @@
 package com.andremote.app.data
 
+import androidx.core.content.edit
 import android.content.Context
 import android.util.Base64
 import com.andremote.core.client.PairedServer
@@ -55,7 +56,7 @@ class AndroidServerStore(context: Context) : ServerStore {
                     .put("paired", s.pairedAt),
             )
         }
-        prefs.edit().putString("list", arr.toString()).apply()
+        prefs.edit { putString("list", arr.toString()) }
         _servers.value = cache.values.toList()
     }
 }

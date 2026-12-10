@@ -1,5 +1,6 @@
 package com.andremote.app.data
 
+import androidx.core.content.edit
 import android.content.Context
 import android.os.Build
 import com.andremote.core.client.DeviceIdentity
@@ -30,7 +31,7 @@ class SettingsRepository(context: Context) {
 
     /** Identidade deste celular: um ID aleatório por instalação (não usa IMEI nem dados pessoais). */
     val identity: DeviceIdentity = DeviceIdentity(
-        prefs.getString("device_id", null) ?: UUID.randomUUID().toString().also { prefs.edit().putString("device_id", it).apply() },
+        prefs.getString("device_id", null) ?: UUID.randomUUID().toString().also { prefs.edit { putString("device_id", it) } },
         listOfNotNull(Build.MANUFACTURER?.replaceFirstChar { it.uppercase() }, Build.MODEL).distinct().joinToString(" ").ifBlank { "Android" },
     )
 
@@ -50,19 +51,19 @@ class SettingsRepository(context: Context) {
 
     fun update(transform: (AppSettings) -> AppSettings) {
         val s = transform(_settings.value)
-        prefs.edit()
-            .putFloat("sensitivity", s.sensitivity)
-            .putBoolean("acceleration", s.acceleration)
-            .putFloat("scroll_speed", s.scrollSpeed)
-            .putBoolean("invert_scroll", s.invertScroll)
-            .putBoolean("haptics", s.haptics)
-            .putString("theme", s.theme.name)
-            .putBoolean("auto_reconnect", s.autoReconnect)
-            .putBoolean("connect_on_start", s.connectOnStart)
-            .putBoolean("keep_screen_on", s.keepScreenOn)
-            .putBoolean("volume_keys_slides", s.volumeKeysForSlides)
-            .putString("last_server", s.lastServerId)
-            .apply()
+        prefs.edit {
+            putFloat("sensitivity", s.sensitivity)
+            putBoolean("acceleration", s.acceleration)
+            putFloat("scroll_speed", s.scrollSpeed)
+            putBoolean("invert_scroll", s.invertScroll)
+            putBoolean("haptics", s.haptics)
+            putString("theme", s.theme.name)
+            putBoolean("auto_reconnect", s.autoReconnect)
+            putBoolean("connect_on_start", s.connectOnStart)
+            putBoolean("keep_screen_on", s.keepScreenOn)
+            putBoolean("volume_keys_slides", s.volumeKeysForSlides)
+            putString("last_server", s.lastServerId)
+        }
         _settings.value = s
     }
 }

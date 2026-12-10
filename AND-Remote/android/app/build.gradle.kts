@@ -50,8 +50,8 @@ android {
         resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" }
     }
     lint {
-        // Problemas fatais bloqueiam o build de release; os demais vão para o relatório (revisado na auditoria).
-        abortOnError = false
+        // Erros de lint falham o build; avisos vão para o relatório impresso no CI.
+        abortOnError = true
         textReport = true
         checkReleaseBuilds = true
     }
