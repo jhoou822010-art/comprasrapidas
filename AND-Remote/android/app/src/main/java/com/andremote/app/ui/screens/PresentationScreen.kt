@@ -14,8 +14,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Fullscreen
 import androidx.compose.material.icons.filled.FullscreenExit
-import androidx.compose.material.icons.filled.KeyboardArrowLeft
-import androidx.compose.material.icons.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -39,10 +39,10 @@ fun PresentationScreen(vm: MainViewModel, settings: AppSettings) {
         Button(onClick = { send("next") }, modifier = Modifier.fillMaxWidth().weight(1f), shape = RoundedCornerShape(24.dp)) {
             Text("Próximo slide", style = MaterialTheme.typography.headlineSmall)
             Spacer(Modifier.width(8.dp))
-            Icon(Icons.Filled.KeyboardArrowRight, null, Modifier.size(40.dp))
+            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, Modifier.size(40.dp))
         }
         FilledTonalButton(onClick = { send("prev") }, modifier = Modifier.fillMaxWidth().height(96.dp), shape = RoundedCornerShape(24.dp)) {
-            Icon(Icons.Filled.KeyboardArrowLeft, null, Modifier.size(32.dp))
+            Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, null, Modifier.size(32.dp))
             Spacer(Modifier.width(8.dp))
             Text("Slide anterior", style = MaterialTheme.typography.titleLarge)
         }

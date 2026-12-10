@@ -14,9 +14,9 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.filled.SkipPrevious
 import androidx.compose.material.icons.filled.Stop
-import androidx.compose.material.icons.filled.VolumeDown
-import androidx.compose.material.icons.filled.VolumeOff
-import androidx.compose.material.icons.filled.VolumeUp
+import androidx.compose.material.icons.automirrored.filled.VolumeDown
+import androidx.compose.material.icons.automirrored.filled.VolumeOff
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
@@ -43,9 +43,9 @@ fun MediaScreen(vm: MainViewModel, settings: AppSettings) {
     ) {
         Text("Volume", style = MaterialTheme.typography.titleMedium)
         Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
-            Round(Icons.Filled.VolumeDown, "Diminuir volume", 72.dp) { send("vol_down") }
-            Round(Icons.Filled.VolumeOff, "Silenciar", 72.dp) { send("mute") }
-            Round(Icons.Filled.VolumeUp, "Aumentar volume", 72.dp) { send("vol_up") }
+            Round(Icons.AutoMirrored.Filled.VolumeDown, "Diminuir volume", 72.dp) { send("vol_down") }
+            Round(Icons.AutoMirrored.Filled.VolumeOff, "Silenciar", 72.dp) { send("mute") }
+            Round(Icons.AutoMirrored.Filled.VolumeUp, "Aumentar volume", 72.dp) { send("vol_up") }
         }
         Text("Reprodução", style = MaterialTheme.typography.titleMedium)
         Row(horizontalArrangement = Arrangement.spacedBy(20.dp), verticalAlignment = Alignment.CenterVertically) {

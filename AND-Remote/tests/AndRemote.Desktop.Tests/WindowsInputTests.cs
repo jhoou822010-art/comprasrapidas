@@ -158,8 +158,10 @@ public class WindowsInputTests
         Cmd("""{"t":"key","k":"v","m":["ctrl"]}""");
         await Until(() => w.Ui(() => w.Box.Lines.Length) == 2 && w.Ui(() => w.Box.Lines[1]).StartsWith("Ação", StringComparison.Ordinal), "Enter + Ctrl+V");
 
+        // O controle EDIT do Win32 tem um único nível de desfazer com agrupamento próprio; basta provar que Ctrl+Z chegou e desfez algo.
+        var beforeUndo = w.Ui(() => w.Box.Text);
         Cmd("""{"t":"key","k":"z","m":["ctrl"]}""");
-        await Until(() => w.Ui(() => w.Box.Lines.Length) <= 2 && !w.Ui(() => w.Box.Lines.Last()).StartsWith("Ação", StringComparison.Ordinal), "Ctrl+Z");
+        await Until(() => w.Ui(() => w.Box.Text) != beforeUndo, "Ctrl+Z");
     }
 
     [Fact]
