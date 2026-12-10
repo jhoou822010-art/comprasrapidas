@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Núcleo multiplataforma: protocolo, segurança, servidor WSS, descoberta mDNS e planejamento de entrada.
+       Não depende de Windows para poder ser testado em qualquer SO; o envio real de entrada fica no projeto Desktop. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>AndRemote.Core</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="AndRemote.Core.Tests" />
+  </ItemGroup>
+</Project>
